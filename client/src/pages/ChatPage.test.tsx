@@ -319,7 +319,7 @@ describe('chat workspace', () => {
 
     expect(await screen.findByRole('link', { name: 'Friendly Greeting' })).toHaveAttribute('href', '/chats/chat-new');
     expect(screen.getAllByRole('article').map((message) => message.textContent)).toEqual(['Hello', 'Hello back']);
-    expect(sent).toEqual([{ content: 'Hello' }]);
+    expect(sent).toEqual([{ content: 'Hello', disabledTools: [] }]);
     expect(requests).not.toContain('GET /api/conversation/chat-new/messages');
   });
 
